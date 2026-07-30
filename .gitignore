@@ -1,0 +1,13 @@
+.env
+docker-compose.override.yml
+docker/logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+node_modules/
+phpunit.xml
+docker-data/
+docker/mysql/data/
+docker/volumes/

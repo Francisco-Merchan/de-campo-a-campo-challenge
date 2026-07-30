@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: de_campo_a_campo_db
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./back-challenge/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./back-challenge
+      dockerfile: Dockerfile
+    container_name: de_campo_a_campo_backend
+    ports:
+      - "${API_PORT:-8088}:80"
+    volumes:
+      - ./back-challenge:/var/www/html
+      - vendor_data:/var/www/html/vendor
+    env_file:
+      - .env
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./front-challenge
+      dockerfile: Dockerfile
+    container_name: de_campo_a_campo_frontend
+    ports:
+      - "${FRONTEND_PORT:-5177}:80"
+    volumes:
+      - ./front-challenge:/usr/share/nginx/html
+    environment:
+      - API_BASE_URL=http://localhost:${API_PORT}/products
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  vendor_data:

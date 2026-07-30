@@ -1,0 +1,13 @@
+{
+    "name": "challenge/de-campo-a-campo",
+    "description": "API REST de gestion de productos",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

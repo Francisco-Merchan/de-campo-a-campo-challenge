@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    descripcion TEXT,
+    precio DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO productos (nombre, descripcion, precio) VALUES
+('Teclado mecanico', 'Teclado mecanico switches rojos', 10.00),
+('Mouse inalambrico', 'Mouse inalambrico ergonomico', 20.00);

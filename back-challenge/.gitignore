@@ -1,0 +1,11 @@
+.env
+docker/logs/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+.cache/
+docker-data/
+docker/mysql/data/
+docker/volumes/
